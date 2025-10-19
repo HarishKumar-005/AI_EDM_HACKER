@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "outputDirectory": ".next",
+  "regions": ["iad1"],
+  "env": {
+    "HUGGINGFACE_TOKEN": "@huggingface_token",
+    "MONGODB_URI": "@mongodb_uri",
+    "CLOUDINARY_URL": "@cloudinary_url",
+    "SPLEETER_API_URL": "@spleeter_api_url",
+    "RATE_LIMIT_GENERATE": "10",
+    "RATE_LIMIT_DECONSTRUCT": "5"
+  },
+  "build": {
+    "env": {
+      "NEXT_PUBLIC_APP_URL": "https://ai-edm-hacker.vercel.app"
+    }
+  },
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Access-Control-Allow-Methods",
+          "value": "GET, POST, OPTIONS"
+        },
+        {
+          "key": "Access-Control-Allow-Headers",
+          "value": "Content-Type, Authorization"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}

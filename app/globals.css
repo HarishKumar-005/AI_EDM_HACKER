@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textPrimary;
+  }
+  
+  * {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-surface/40 backdrop-blur-glass border border-surface rounded-lg;
+  }
+  
+  .neon-button {
+    @apply bg-primary text-background font-bold px-6 py-3 rounded-lg transition-all duration-200;
+    @apply hover:shadow-neon-cyan hover:scale-105 active:scale-95;
+  }
+  
+  .neon-button-secondary {
+    @apply bg-secondary text-white font-bold px-6 py-3 rounded-lg transition-all duration-200;
+    @apply hover:shadow-neon-purple hover:scale-105 active:scale-95;
+  }
+}
